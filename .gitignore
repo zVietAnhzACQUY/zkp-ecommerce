@@ -22,3 +22,5 @@ playwright-report/
 !/output/deploy_zkp/
 /docs/CONTEXT_DO_AN_GUI_CLAUDE_2026-12-10.txt
 ~$*
+/docs/**/*.png
+/docs/**/*.svg
