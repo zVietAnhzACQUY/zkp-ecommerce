@@ -1,0 +1,6 @@
+import {PARTNER_BRAND} from '../web/src/product/brand';
+import {defineConfig} from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import {fileURLToPath} from 'node:url';
+export function appConfig(url:string,id:string,port:number){return defineConfig({root:fileURLToPath(new URL('.',url)),publicDir:fileURLToPath(new URL('../web/public',import.meta.url)),plugins:[react(),tailwindcss(),{name:'display-brand-title',transformIndexHtml(html){return id==='partner-store'?html.replace('<title>Partner Store</title>',`<title>${PARTNER_BRAND} · Partner Store</title>`):html;}}],define:{'import.meta.env.VITE_APP_ID':JSON.stringify(id)},resolve:{alias:{'@zk/poseidon':fileURLToPath(new URL('../../node_modules/circomlibjs/src/poseidon_wasm.js',import.meta.url))}},server:{host:'127.0.0.1',allowedHosts:['localhost',id+'.localhost'],port,strictPort:true,proxy:{'/api':{target:process.env.API_TARGET??'http://127.0.0.1:8019',headers:{'X-ZKP-App':id}}}},preview:{host:'127.0.0.1',allowedHosts:['localhost',id+'.localhost'],port,strictPort:true,proxy:{'/api':{target:process.env.API_TARGET??'http://127.0.0.1:8019',headers:{'X-ZKP-App':id}}}},build:{outDir:'dist',emptyOutDir:true},worker:{format:'es'}});}

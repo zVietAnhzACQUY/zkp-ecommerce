@@ -1,0 +1,57 @@
+{
+  "status": "SUPPORTED_ACTIVATION_CONTROLLED_BY_REGISTRY",
+  "loyalty": {
+    "schema_id": "loyalty-combined/v2",
+    "circuit_id": "loyalty_combined_v2",
+    "rules_id": "loyalty-rules/v2",
+    "policy_id": "loyalty-combined-5m-10-5-v2",
+    "policy_version": 2,
+    "policy_parameters": {
+      "minimum_spending": 5000000,
+      "minimum_completed_orders": 10,
+      "maximum_cancellation_bps": 500
+    },
+    "commitment_layout": [
+      "domain:loyalty/v2",
+      "U",
+      "spending",
+      "completed",
+      "cancelled",
+      "total",
+      "r_L",
+      "m_L"
+    ]
+  },
+  "business": {
+    "order_schema_id": "marketplace-ops/v2",
+    "logistics_schema_id": "logistics-ops/v2",
+    "circuit_id": "business_reconciled_v2",
+    "rules_id": "ops-rules/v2",
+    "policy_id": "operations-reconciled-95-3-v2",
+    "policy_version": 2,
+    "policy_parameters": {
+      "delivery_min_bps": 9500,
+      "cancel_max_bps": 300,
+      "min_total": 100,
+      "min_shipped": 100
+    },
+    "order_commitment_layout": [
+      "domain:marketplace/v2",
+      "U",
+      "t",
+      "c",
+      "h_o",
+      "r_M",
+      "m_M"
+    ],
+    "logistics_commitment_layout": [
+      "domain:logistics/v2",
+      "U",
+      "h",
+      "d",
+      "r_G",
+      "m_G"
+    ],
+    "required_metadata_extension": "reconciliation_digest"
+  }
+}

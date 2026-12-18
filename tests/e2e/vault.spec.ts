@@ -1,0 +1,10 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const password=readFileSync('.env','utf8').split(/\r?\n/).find(x=>x.startsWith('DEMO_PASSWORD='))!.slice(14);
+test('encrypted vault survives reload, backup/import and rejects ciphertext/IV tampering',async({page})=>{
+ await page.goto('/workspace');await page.getByLabel('Tài khoản demo').fill('customer-low@demo.local');await page.getByLabel('Mật khẩu',{exact:true}).fill(password);await page.getByRole('button',{name:'Đăng nhập →'}).click();await page.getByRole('button',{name:/Ví riêng tư/}).click();const pass='backup-test-vault-passphrase';await page.getByLabel('Mật khẩu ví (tối thiểu 12 ký tự)').fill(pass);await page.getByRole('button',{name:'Tạo ví mới',exact:true}).click();await expect(page.getByText('Ví đang mở trên thiết bị này')).toBeVisible({timeout:30000});
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Sao lưu mã hóa ↓'}).click();const file=await download;const sealed=JSON.parse(readFileSync((await file.path())!,'utf8'));expect(sealed.version).toBe(1);expect(JSON.stringify(sealed)).not.toContain('"s":');expect(sealed.ciphertext.length).toBeGreaterThan(100);
+ await page.reload();await page.getByRole('button',{name:/Ví riêng tư/}).click();await expect(page.getByText('Ví cục bộ được mã hóa')).toBeVisible();await page.getByLabel('Mật khẩu ví (tối thiểu 12 ký tự)').fill(pass);
+ for(const key of ['ciphertext','iv']){const bad=structuredClone(sealed);bad[key][0]^=1;await page.getByLabel('Khôi phục từ bản sao lưu').setInputFiles({name:`bad-${key}.json`,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});await expect(page.getByRole('alert')).toContainText('Mật khẩu không đúng hoặc dữ liệu ví đã hỏng.');}
+ await page.getByLabel('Khôi phục từ bản sao lưu').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(sealed))});await expect(page.getByText('Ví đang mở trên thiết bị này')).toBeVisible();await expect(page.getByText('Đã khôi phục ví.')).toBeVisible();
+});

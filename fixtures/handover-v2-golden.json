@@ -1,0 +1,19 @@
+{
+  "manifest": {
+    "schema": "handover-manifest/v2",
+    "business_id": "business-demo",
+    "subject_binding": "123",
+    "period_start": 100,
+    "period_end": 200,
+    "cutoff_at": 300,
+    "cohort_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "rules_id": "ops-rules/v2",
+    "source_namespace": "abc-orders",
+    "order_ids_sorted": [
+      "order-a",
+      "order-b"
+    ]
+  },
+  "canonical_utf8": "{\"business_id\":\"business-demo\",\"cohort_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"cutoff_at\":300,\"order_ids_sorted\":[\"order-a\",\"order-b\"],\"period_end\":200,\"period_start\":100,\"rules_id\":\"ops-rules/v2\",\"schema\":\"handover-manifest/v2\",\"source_namespace\":\"abc-orders\",\"subject_binding\":\"123\"}",
+  "digest": "9f8178dfa0bbbdcb83936749f464f3652f5a53cbf8b04f01d3c39fc0f59ca260"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "zkp-ecommerce",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "vectors": "node scripts/vectors.mjs",
+    "circuits:build": "node scripts/build-circuits.mjs",
+    "test:crypto": "node --test tests/crypto.test.mjs",
+    "web": "vite --config apps/web/vite.config.ts",
+    "web:preview": "vite preview --config apps/web/vite.config.ts",
+    "test:witness": "node tests/witness.mjs",
+    "benchmark": "node benchmarks/run.mjs",
+    "benchmark:alternatives": "node benchmarks/alternatives.mjs",
+    "web:build": "tsc --noEmit -p apps/web && vite build --config apps/web/vite.config.ts",
+    "test:e2e": "node scripts/test-browser.mjs",
+    "apps:build": "node scripts/build-apps.mjs",
+    "apps:serve": "node scripts/serve-ecosystem.mjs",
+    "benchmark:browser": "node benchmarks/browser.mjs",
+    "circuits:v2:build": "node scripts/build-circuits-v2.mjs",
+    "test:crypto:v2": "node scripts/test-circuits-v2.mjs",
+    "benchmark:v2": "node benchmarks/run-v2.mjs"
+  },
+  "dependencies": {
+    "canonicalize": "2.1.0",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "idb": "8.0.2",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "snarkjs": "0.7.6"
+  },
+  "overrides": {
+    "underscore": "1.13.8",
+    "ws": "8.22.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/vite": "4.0.9",
+    "@types/node": "22.13.4",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "@vitejs/plugin-react": "4.3.4",
+    "circom2": "0.2.23",
+    "tailwindcss": "4.0.9",
+    "typescript": "5.7.3",
+    "vite": "6.4.5"
+  }
+}

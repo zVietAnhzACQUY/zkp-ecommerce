@@ -1,0 +1,7 @@
+{
+  "version": "vn-19-2025-hanoi-demo-v1",
+  "effective_date": "2025-07-01",
+  "source": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45430/57438-1-2025919-92019-2025-qd-ttg.pdf",
+  "scope": "Tập chọn 6 phường Hà Nội phục vụ giao hàng mô phỏng; không phải danh mục toàn quốc hoặc cam kết cập nhật hiện hành.",
+  "provinces": [{"code":"01","name":"Thành phố Hà Nội","wards":[{"code":"00004","name":"Phường Ba Đình"},{"code":"00008","name":"Phường Ngọc Hà"},{"code":"00025","name":"Phường Giảng Võ"},{"code":"00070","name":"Phường Hoàn Kiếm"},{"code":"00082","name":"Phường Cửa Nam"},{"code":"00097","name":"Phường Hồng Hà"}]}]
+}

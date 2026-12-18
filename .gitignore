@@ -1,0 +1,24 @@
+node_modules/
+.venv/
+.tmp/
+.local/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+dist/
+artifacts/
+apps/web/public/artifacts/
+test-results/
+playwright-report/
+*.wtns
+*.ptau
+*.zkey
+*.log
+
+# Bản xuất đồ án và tài liệu làm việc cục bộ.
+/output/*
+!/output/deploy_zkp/
+/docs/CONTEXT_DO_AN_GUI_CLAUDE_2026-12-10.txt
+~$*

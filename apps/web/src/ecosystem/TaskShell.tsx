@@ -1,0 +1,14 @@
+import React from 'react';
+import {api,type Row} from '../product/api';
+import {issuerName,roleName} from '../product/content';
+import {Icon} from './Icon';
+import {Feedback,useAction} from '../product/CommerceApp';
+const workspaces:Record<string,[string,string,string]>={
+ 'abc-business':['ABC','Vận hành & doanh nghiệp','box'],'partner-store':['LH','Vận hành cửa hàng','box'],'customer-wallet':['CW','Xác nhận & quyền chia sẻ','wallet'],'order-data-issuer':['OD','Nguồn dữ liệu đơn hàng','file'],'logistics-issuer':['LG','Nguồn dữ liệu giao hàng','box'],'business-partner':['BP','Đánh giá hồ sơ hợp tác','shield'],'platform-admin':['PA','Quản trị nền tảng','settings']
+};
+export function TaskShell({title,user,navigation,children}:{title:string;user:Row;navigation:React.ReactNode;children:React.ReactNode}){
+ const a=useAction(),app=import.meta.env.VITE_APP_ID??'legacy',identity=workspaces[app]??['ABC','Không gian làm việc','grid'];const scopeName=user.role==='CUSTOMER'?'Ví cá nhân':issuerName(user.org);
+ return <div className={'product-app work-app task-shell task-'+app}><a className="skip-link" href="#main">Đến nội dung</a><aside className="work-sidebar"><a className="workspace-brand" href="/"><span className="workspace-monogram">{identity[0]}</span><span>{title}<small>{identity[1]}</small></span></a><div className="workspace-scope"><Icon name={identity[2]}/><span>{scopeName}<small>{roleName(user.role)}</small></span></div><div className="nav-heading">KHÔNG GIAN LÀM VIỆC</div>{navigation}<div className="work-bottom"><div className="workspace-profile"><span>{String(user.email).slice(0,1).toUpperCase()}</span><div><strong>{user.email}</strong><small>{roleName(user.role)}</small></div></div><button className="logout-button" disabled={!!a.busy} onClick={()=>a.run('Đăng xuất',async()=>{await api('/auth/logout','POST');location.assign('/login');})}><Icon name="logout"/>Đăng xuất</button></div></aside><div className="workspace-body"><header className="work-topbar"><div><Icon name={identity[2]}/><span>{identity[1]}</span></div><span className="workspace-org">{scopeName}</span></header><main id="main" className="work-main"><div className="work-content"><Feedback action={a}/>{children}</div></main></div></div>;
+}
+export function TaskMetrics({items}:{items:{label:string;value:React.ReactNode;hint?:string;icon?:string}[]}){return <div className="task-metrics">{items.map(item=><div className="task-metric" key={item.label}><div><span>{item.label}</span><Icon name={item.icon??'file'}/></div><strong>{item.value}</strong>{item.hint&&<small>{item.hint}</small>}</div>)}</div>;}
+export function TaskEmpty({title,children,icon='file'}:{title:string;children:React.ReactNode;icon?:string}){return <div className="task-empty"><span><Icon name={icon}/></span><h2>{title}</h2><p>{children}</p></div>;}

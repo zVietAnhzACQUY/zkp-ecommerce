@@ -1,0 +1,3 @@
+import React from 'react';
+const ids=['abc-shop','abc-business','partner-store','customer-wallet','order-data-issuer','logistics-issuer','business-partner','platform-admin'];
+export function DemoLaunch(){return <main className="product-app page-container"><h1>Cổng trình diễn nội bộ</h1><p>Tám ứng dụng có origin và phiên riêng. Trang này dành cho người trình diễn; không nằm trong điều hướng mua sắm.</p><div className="tier-grid">{ids.map((id,i)=><a className="surface" key={id} href={`http://localhost:${5311+i}`}><h2>{id}</h2><p>Mở ứng dụng ↗</p></a>)}</div><p>Mật khẩu demo trong cấu hình .env cục bộ. Không đưa mật khẩu, credential, opening hoặc secret vào URL.</p></main>;}

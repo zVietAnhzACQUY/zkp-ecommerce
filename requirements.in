@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+SQLAlchemy
+alembic
+psycopg[binary]
+cryptography
+rfc8785
+httpx
+pytest

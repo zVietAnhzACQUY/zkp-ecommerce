@@ -1,0 +1,1214 @@
+{
+  "database": "zkp_ecommerce_new",
+  "checked_on": "2026-11-12",
+  "revision": "0005",
+  "entities": [
+    {
+      "table": "commerce.orders",
+      "shown_columns": [
+        "id",
+        "user_id",
+        "quote_id",
+        "total",
+        "state"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "store_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "commerce.stores.id"
+          ]
+        },
+        {
+          "name": "user_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "identity.users.id"
+          ]
+        },
+        {
+          "name": "quote_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "idempotency_key",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "address",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "subtotal",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "shipping",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "discount",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "total",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "refunded",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "restocked",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "origin",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "source_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "updated_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "payment_state",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Đơn hàng thương mại"
+    },
+    {
+      "table": "commerce.order_lines",
+      "shown_columns": [
+        "id",
+        "order_id",
+        "quantity",
+        "unit_price"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "commerce.orders.id"
+          ]
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "commerce.products.id"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "image",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "unit_price",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Chi tiết đơn hàng"
+    },
+    {
+      "table": "commerce.payments",
+      "shown_columns": [
+        "id",
+        "order_id",
+        "state",
+        "received",
+        "refunded"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "commerce.orders.id"
+          ]
+        },
+        {
+          "name": "store_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "amount",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "received",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "refunded",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "expires_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Các lần thanh toán"
+    },
+    {
+      "table": "commerce.refunds",
+      "shown_columns": [
+        "id",
+        "order_id",
+        "amount",
+        "at"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "commerce.orders.id"
+          ]
+        },
+        {
+          "name": "idempotency_key",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "amount",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "restock",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "actor_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Hoàn tiền hàng"
+    },
+    {
+      "table": "identity.users",
+      "shown_columns": [
+        "id",
+        "role",
+        "org",
+        "business_id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "org",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "business_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "disabled",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "data_origin",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Khách hàng / doanh nghiệp"
+    },
+    {
+      "table": "source.orders",
+      "shown_columns": [
+        "id",
+        "issuer_id",
+        "owner_id",
+        "source_order_id",
+        "payload"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "issuer_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "owner_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "source_order_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "batch_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "source.imports.id"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "payload",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Nguồn đơn hàng và giao nhận"
+    },
+    {
+      "table": "source.reconciliations_v2",
+      "shown_columns": [
+        "id",
+        "business_id",
+        "manifest",
+        "digest",
+        "state"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "business_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "subject_binding",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "period_start",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "period_end",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "manifest",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "digest",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Đối soát danh sách bàn giao"
+    },
+    {
+      "table": "source.issuances",
+      "shown_columns": [
+        "id",
+        "holder_id",
+        "issuer_id",
+        "attestation_id",
+        "snapshot"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "holder_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "identity.users.id"
+          ]
+        },
+        {
+          "name": "issuer_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "U",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "snapshot",
+          "type": "JSON",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "attestation_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "period_start",
+          "type": "BIGINT",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "period_end",
+          "type": "BIGINT",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "protocol_version",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Đề nghị và snapshot phát hành"
+    },
+    {
+      "table": "verifier.operations",
+      "shown_columns": [
+        "id",
+        "holder_id",
+        "scenario"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "verifier_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "holder_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "scenario",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Ngữ cảnh nghiệp vụ"
+    },
+    {
+      "table": "verifier.requests",
+      "shown_columns": [
+        "id",
+        "operation_id",
+        "subject_binding",
+        "body",
+        "state"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "operation_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "verifier.operations.id"
+          ]
+        },
+        {
+          "name": "holder_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "verifier_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "session_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "subject_binding",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "body",
+          "type": "JSON",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "q",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "expires_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "verifier_app",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Yêu cầu xác minh"
+    },
+    {
+      "table": "verifier.results",
+      "shown_columns": [
+        "id",
+        "request_id",
+        "outcome",
+        "presentation"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "verifier.requests.id"
+          ]
+        },
+        {
+          "name": "holder_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "verifier_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "idempotency_key",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "payload_digest",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "outcome",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "reason_code",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "benefit_applied",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "presentation",
+          "type": "JSON",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "verify_ms",
+          "type": "INTEGER",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Biên nhận xác minh thành công"
+    },
+    {
+      "table": "registry.attestations",
+      "shown_columns": [
+        "id",
+        "key_id",
+        "envelope",
+        "state"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "issuer_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "key_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": [
+            "registry.keys.id"
+          ]
+        },
+        {
+          "name": "envelope",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "signature",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Xác nhận đã ký"
+    },
+    {
+      "table": "verifier.checkout_quotes",
+      "shown_columns": [
+        "id",
+        "operation_id",
+        "request_id",
+        "offer",
+        "discount"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "cart_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "holder_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "store_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "fingerprint",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "address",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "lines",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "subtotal",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "shipping",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "discount",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "offer",
+          "type": "JSON",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "operation_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": [
+            "verifier.operations.id"
+          ]
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": [
+            "verifier.requests.id"
+          ]
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "expires_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Báo giá và ưu đãi áp dụng"
+    },
+    {
+      "table": "verifier.business_cases",
+      "shown_columns": [
+        "id",
+        "request_id",
+        "result_id",
+        "profile",
+        "state",
+        "decision_note"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": true,
+          "fk": []
+        },
+        {
+          "name": "holder_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "business_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "partner_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "period_start",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "period_end",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "purpose",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": [
+            "verifier.requests.id"
+          ]
+        },
+        {
+          "name": "result_id",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": [
+            "verifier.results.id"
+          ]
+        },
+        {
+          "name": "decision_note",
+          "type": "VARCHAR",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": false,
+          "fk": []
+        },
+        {
+          "name": "decided_at",
+          "type": "BIGINT",
+          "nullable": true,
+          "pk": false,
+          "fk": []
+        }
+      ],
+      "reason": "Hồ sơ và quyết định hợp tác"
+    }
+  ]
+}

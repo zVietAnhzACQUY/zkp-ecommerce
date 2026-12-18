@@ -1,0 +1,60 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Verdana
+skinparam sequence {
+    ParticipantBackgroundColor #EEEEEE
+    LifeLineBackgroundColor White
+    LifeLineBorderColor #777777
+    ArrowColor #444444
+}
+title Biểu đồ tuần tự chứng minh điều kiện nhận ưu đãi
+actor "Khách hàng" as KH
+participant "Customer Wallet\n(và Worker)" as Vi
+participant "Lumi Home\n(Verifier)" as Lumi
+participant "Backend\n(các module)" as BE
+
+note over KH, BE
+Tiền điều kiện: Khách hàng đã nhận xác nhận do ABC Shop phát hành vào ví.
+Bí mật của Holder được lưu giữ tại ví; witness được tạo cục bộ khi khách hàng đồng ý chứng minh.
+end note
+
+KH -> Lumi : Chọn xác minh để nhận ưu đãi
+Lumi -> BE : Lập báo giá có ưu đãi và\ntạo yêu cầu chứng minh
+BE --> Lumi : Trả mã báo giá và mã yêu cầu
+KH -> Vi : Mở ví; xem yêu cầu và dữ liệu chia sẻ
+Vi -> BE : Kiểm tra chuyển giao; nhận yêu cầu và ràng buộc phiên
+BE --> Vi : Trả ngữ cảnh chứng minh và thời hạn
+
+alt Khách hàng từ chối
+    KH -> Vi : Từ chối chia sẻ
+    Vi -> BE : Hủy yêu cầu
+    BE --> Vi : Xác nhận hủy
+else Khách hàng đồng ý
+    KH -> Vi : Đồng ý chứng minh
+    Vi -> Vi ++ : Kiểm tra xác nhận, ngữ cảnh\nvà điều kiện chính sách
+    deactivate Vi
+    alt Xác nhận không dùng được hoặc không đạt điều kiện
+        Vi --> KH : Thông báo không thể tạo bằng chứng
+    else Xác nhận dùng được và đạt điều kiện
+        Vi -> Vi ++ : Tính witness; tạo bằng chứng Groth16 cục bộ
+        deactivate Vi
+        Vi -> BE : Gửi bằng chứng và thông tin công khai
+        BE -> BE ++ : Kiểm tra chữ ký, trạng thái, phiên,\nbên nhận và nonce; xác minh Groth16
+        deactivate BE
+        alt Một trong các kiểm tra không hợp lệ
+            BE --> Vi : Trả kết quả xác minh không thành công
+            Vi --> KH : Hiển thị lý do phù hợp
+        else Tất cả kiểm tra hợp lệ
+            BE -> BE ++ : Ghi kết quả, tiêu thụ yêu cầu\nvà cập nhật ưu đãi nguyên tử
+            deactivate BE
+            BE --> Vi : Trả biên nhận hợp lệ
+            Vi -> Lumi : Thông báo hoàn tất xác minh
+            Lumi -> BE : Đọc lại trạng thái báo giá từ Backend
+            BE --> Lumi : Trả thông tin ưu đãi trên báo giá
+            Lumi --> KH : Hiển thị ưu đãi được áp dụng
+        end
+    end
+end
+@enduml

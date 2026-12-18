@@ -1,0 +1,14 @@
+# Quyết định triển khai
+
+01/11/2026 · Mọi thao tác trong E:\zkp-ecommerce và tài nguyên mới của nó.
+
+1. Giữ Python 3.14: wheel resolution, imports, Ed25519 và tests đã chạy được. `pymanager` không cần thiết. Circom dùng npm WASM compiler project-local để không thêm Rust/compiler global.
+2. `circom2` WASI Windows không xử lý include đường dẫn tương đối như native compiler. Build tạo staging phẳng riêng, chỉ rewrite đường dẫn include, không thay relation. Mỗi build dùng staging mới để tránh compiler kẹt khi ghi đè output cũ. Manifest/source/R1CS/SYM test kiểm chứng kết quả.
+3. Business 4166 constraints cần Powers of Tau power13 (8192), không power12. Dùng CSPRNG contribution riêng phase1 và phase2 mỗi circuit, verify transcript/phase2/zkey; không entropy CLI, không lưu toxic waste. Một máy không phải nhiều tổ chức.
+4. Request `DRAFT` do Verifier tạo chưa có Holder session. Holder nhận đúng tài khoản rồi `claim` chuyển `OPEN`, điền session_binding và khóa q. Đây là bước cần thêm vì Verifier không thể tự biết phiên browser của Holder. Không đổi R sau claim; logout/phiên khác không chấp nhận presentation cũ.
+5. Delivery mã hóa có thể nhận lại trong 10 phút để retry mất mạng, không tự gia hạn sau deadline. Ví mã hóa là nơi lưu dài hạn. Server không lưu s; snapshot lưu đúng số nguồn của Issuer và delivery encrypted opening, không gắn vào proof/audit.
+6. Schema database gom một số bảng đề xuất: user mang role/org/business scope; issuance chứa snapshot bất biến; source orders chứa event payload có schema; result chứa proof/presentation và lý do acceptance. Không tuyên bố đã tạo đủ mọi bảng của ERD đề xuất. Những ràng buộc nghiệp vụ chính vẫn ở backend, database unique/FK và circuits; schema/source/verifier được tách. Verifier acceptance dùng connection role riêng; các handler điều phối auth/claim/issuance vẫn dùng owner trong process chung.
+7. Đơn nguồn import có thể sửa bởi đúng Issuer, nhưng transaction thu hồi các snapshot liên quan trước commit. Snapshot và envelope đã ký không sửa. Cohort được dựng deterministically từ nguồn Marketplace theo kỳ; Logistics đối soát toàn bộ ID. Không cho Holder chọn subset.
+8. Consent chỉ chấp nhận ba policy đã khóa trong ví và backend. Admin quản lý enable/lifecycle, không tùy ý tạo hàng nghìn ngưỡng. Chống nhận trùng theo operation/request; chưa thêm campaign entitlement vì demo không định nghĩa chiến dịch dài hạn.
+9. Giao diện không dùng CDN/fonts từ xa. Poseidon browser import đúng module WASM của circomlibjs thay vì kéo toàn bộ các chức năng Ethereum/ECDSA không dùng. E2E chạy production bundle để tránh Vite optimizer reload giữa lúc mở ví.
+10. Baseline nghiên cứu: gửi số thô cho Partner tiết lộ spending/counts; ký boolean giảm lộ nhưng gắn với ngưỡng đã cấp; ZKP cho một snapshot bí mật đáp ứng các policy công bố và hai nguồn kết hợp. Cả thiết kế ZKP này vẫn cần status online và liên kết envelope; chưa đo benchmark baseline boolean và không tuyên bố ZKP luôn tốt hơn.

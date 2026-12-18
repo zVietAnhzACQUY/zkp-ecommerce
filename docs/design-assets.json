@@ -1,0 +1,92 @@
+{
+  "created": "2026-11-03",
+  "source": "OpenAI built-in image_gen; original generated illustrations, not documentary product photographs",
+  "display_notice": "Ảnh minh họa",
+  "database_images_unchanged": true,
+  "assets": [
+    {
+      "id": "lumi-hero",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-1caf3bd7-1d4a-4f3f-a88f-4108d2656688.png",
+      "file": "/media/catalog/lumi-hero.jpg",
+      "prompt": "Wide editorial lifestyle photograph for a Vietnamese homeware store website banner, no text or logos. A bright lived-in dining corner: light oak table, exactly two small matte ivory ceramic tea cups, a folded natural flax linen cloth and a handwoven seagrass basket nearby. White plaster wall, soft morning daylight through a window, subtle ocean blue fabric accent. Tasteful genuine material texture, realistic proportions, uncluttered, products compose on right two thirds with calm pale space on left. Commercial interior/product photography, landscape 16:9, no people, no promotional symbols, no watermarks. This is an illustrative styling image, not documentary."
+    },
+    {
+      "id": "abc-hero",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-11cb2887-7a4f-4728-aeaa-9f4869290966.png",
+      "file": "/media/catalog/abc-hero.jpg",
+      "prompt": "Wide editorial product lifestyle photograph for a practical everyday home and workspace store website banner. Light oak desk with an elegant small oak-based table lamp with natural linen cone shade and warm light, a simple natural wood 52cm monitor riser, closed cream cloth A5 notebook and plain stainless steel insulated bottle with blue accent. Bright cool white room, cobalt blue panel accent in background, directional soft daylight, contemporary clean Vietnamese apartment feel. Photorealistic commercial styling, landscape 16:9. Objects arranged on right two thirds, no people, no screens with UI, no text, no logos, no watermarks."
+    },
+    {
+      "id": "ceramics",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-8c26179e-f009-43c9-9221-b34e84288abf.png",
+      "file": "/media/catalog/ceramics.jpg",
+      "prompt": "Use case: product-mockup. Single square premium ecommerce catalog photograph of exactly two small 250ml handmade ceramic tea cups, matte ivory and soft warm sand glaze, rounded simple silhouettes with handles. No saucers or accessories. Both cups fully visible at three-quarter angle. Soft pale off-white seamless studio surface and background, subtle natural contact shadows, diffused daylight from upper left, realistic clay texture, high detail, product fills central 70 percent, no text/logo/watermark, no packaging, no props. Consistent minimalist homeware catalog style."
+    },
+    {
+      "id": "lamp",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-f503e7a8-1e6d-4dec-ad50-c31ac6a65cbe.png",
+      "file": "/media/catalog/lamp.jpg",
+      "prompt": "Use case: product-mockup. Single square premium ecommerce catalog photograph of one 38cm table lamp, natural oak wood cylindrical base and tapered off-white linen fabric shade, visible simple cord switch, warm 5W light. Product fully visible at three-quarter angle. Soft pale off-white seamless studio surface and background, subtle natural contact shadows, diffused daylight upper left, realistic linen/oak texture, product fills central 75 percent, no text/logo/watermark, no other products, no props. Consistent minimalist homeware catalog style."
+    },
+    {
+      "id": "linen",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-8b3e6e8a-2e32-457a-ba17-9a4e3158f2e0.png",
+      "file": "/media/catalog/linen.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One folded natural flax linen throw/tablecloth, 130 by 170cm, oatmeal beige with subtly visible weave, casually layered fold showing drape and a short fringed edge, no extra accessories. Product fully visible at three-quarter angle, centered filling 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft natural contact shadows. Photorealistic materials with excellent detail. Matching a minimalist homeware catalog. No text, logos, watermarks, discount symbols or claims."
+    },
+    {
+      "id": "basket",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-63854b1f-e120-4a70-87e3-d29268b93cca.png",
+      "file": "/media/catalog/basket.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One handwoven natural seagrass storage basket, 30cm diameter, round shape, two soft woven loop handles, realistic detailed fibers, empty basket, no accessories. Product fully visible at three-quarter angle, centered filling 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft natural contact shadows. Photorealistic materials with excellent detail. Matching a minimalist homeware catalog. No text, logos, watermarks, discount symbols or claims."
+    },
+    {
+      "id": "diffuser",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-bf8103f5-5089-4e26-ae0e-71bb3487e5e3.png",
+      "file": "/media/catalog/diffuser.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One compact 100ml deep forest-green glass reed diffuser bottle with several natural wooden reed sticks, blank bottle with no label or lettering, no flowers or other props. Product fully visible at three-quarter angle, centered filling 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft natural contact shadows. Photorealistic materials with excellent detail. Matching a minimalist homeware catalog. No text, logos, watermarks, discount symbols or claims."
+    },
+    {
+      "id": "tea",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-5b2de0b9-f2f1-4e8b-b62d-b0a237defbcb.png",
+      "file": "/media/catalog/tea.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One simple cylindrical dark forest-green tea tin containing 100g tea, closed lid, a very small scatter of dark loose tea leaves beside it to show intended contents, no lettering or brand, no cups or extra props. Product fully visible at three-quarter angle, centered filling 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft natural contact shadows. Photorealistic materials with excellent detail. Matching a minimalist homeware catalog. No text, logos, watermarks, discount symbols or claims."
+    },
+    {
+      "id": "care",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-28630326-8889-47c0-a4cc-c1210a5a0ffd.png",
+      "file": "/media/catalog/care.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One set consisting of two unbranded natural plant-based rectangular soap bars wrapped partly in plain cream paper and one neatly folded white cotton facial towel. Do not add cosmetics, bottles or medical claims. Entire product visible at three-quarter angle, centered in 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft contact shadows. Photorealistic natural material texture and high detail. Consistent minimalist everyday/homeware catalog style. No text, logos, watermarks, discount labels, promises or extra props."
+    },
+    {
+      "id": "desk",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-baa2c24c-8dbf-4e81-98c4-60dcd68c7c8f.png",
+      "file": "/media/catalog/desk.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One simple natural rubberwood desktop monitor riser, 52cm wide, a horizontal rectangular top and two short side legs, natural oiled wood grain, no monitor or computer, no props. Entire product visible at three-quarter angle, centered in 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft contact shadows. Photorealistic natural material texture and high detail. Consistent minimalist everyday/homeware catalog style. No text, logos, watermarks, discount labels, promises or extra props."
+    },
+    {
+      "id": "bottle",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-969693b6-e179-4d73-8fe7-27bfc7a0696c.png",
+      "file": "/media/catalog/bottle.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One unbranded 500ml brushed stainless steel insulated water bottle with closed rounded screw lid, a narrow cobalt blue ring below lid, practical simple cylindrical design. Entire product visible at three-quarter angle, centered in 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft contact shadows. Photorealistic natural material texture and high detail. Consistent minimalist everyday/homeware catalog style. No text, logos, watermarks, discount labels, promises or extra props."
+    },
+    {
+      "id": "tote",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-a6abf5e0-3033-45b9-a479-d2b7d615a22c.png",
+      "file": "/media/catalog/tote.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One natural cream cotton canvas shoulder tote bag, thick sturdy material, two long shoulder straps, rectangular 38 by 34cm body, no text or graphics, slightly shaped so full silhouette is clear. Entire product visible at three-quarter angle, centered in 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft contact shadows. Photorealistic natural material texture and high detail. Consistent minimalist everyday/homeware catalog style. No text, logos, watermarks, discount labels, promises or extra props."
+    },
+    {
+      "id": "journal",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-867d03c6-90f2-46d7-9c66-71303c3fa75a.png",
+      "file": "/media/catalog/journal.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: One closed A5 cloth-bound off-white notebook with simple subtle spine and a small ribbon bookmark, no writing, no pen or accessories. Entire product visible at three-quarter angle, centered in 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft contact shadows. Photorealistic natural material texture and high detail. Consistent minimalist everyday/homeware catalog style. No text, logos, watermarks, discount labels, promises or extra props."
+    },
+    {
+      "id": "chair",
+      "source": "C:\\Users\\vieta\\.codex\\generated_images\\01a197b1-7f00-7bf1-928c-f0372e3da41c\\exec-4e164db3-d23b-45a1-9ccf-cbf30f5bb19d.png",
+      "file": "/media/catalog/chair.jpg",
+      "prompt": "Use case: product-mockup. Square premium ecommerce catalog photograph. Subject: A matching small reading-corner furniture set: one modern natural oak armchair with neutral beige fabric cushion, one small round oak side table and one slender simple reading floor lamp. All three pieces fully visible together, no books, people or extra decor. Entire product visible at three-quarter angle, centered in 70 percent of frame. Seamless pale off-white studio surface/background, diffused daylight upper left, soft contact shadows. Photorealistic natural material texture and high detail. Consistent minimalist everyday/homeware catalog style. No text, logos, watermarks, discount labels, promises or extra props."
+    }
+  ]
+}

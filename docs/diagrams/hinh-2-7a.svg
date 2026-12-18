@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1108" viewBox="0 0 1100 1108">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="550" y="28" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="25" font-weight="bold">
+<tspan x="550" dy="0">Tuần tự chứng minh điều kiện vận hành</tspan>
+</text>
+<circle cx="70" cy="60" r="10" fill="white" stroke="#333"/>
+<line x1="70" y1="70" x2="70" y2="100" stroke="#444" stroke-width="1.5"/>
+<line x1="48" y1="83" x2="92" y2="83" stroke="#444" stroke-width="1.5"/>
+<line x1="70" y1="100" x2="52" y2="122" stroke="#444" stroke-width="1.5"/>
+<line x1="70" y1="100" x2="88" y2="122" stroke="#444" stroke-width="1.5"/>
+<text x="70" y="146" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="20" font-weight="bold">
+<tspan x="70" dy="0">Đại diện</tspan>
+<tspan x="70" dy="22.400000000000002">ABC Shop</tspan>
+</text>
+<rect x="265" y="57" width="170" height="63" stroke="#555" fill="#f5f5f5"/>
+<text x="350" y="82" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="22" font-weight="normal">
+<tspan x="350" dy="0">ABC Business</tspan>
+<tspan x="350" dy="24.64">(ví và Worker)</tspan>
+</text>
+<rect x="575" y="57" width="170" height="63" stroke="#555" fill="#f5f5f5"/>
+<text x="660" y="82" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="22" font-weight="normal">
+<tspan x="660" dy="0">Business Partner</tspan>
+<tspan x="660" dy="24.64">(giao diện)</tspan>
+</text>
+<rect x="925" y="57" width="170" height="63" stroke="#555" fill="#f5f5f5"/>
+<text x="1010" y="82" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="22" font-weight="normal">
+<tspan x="1010" dy="0">Backend</tspan>
+<tspan x="1010" dy="24.64">(các module)</tspan>
+</text>
+<text x="550" y="198" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="550" dy="0">Tiền điều kiện: đã gửi hồ sơ; đã nhận hai xác nhận sau đối soát ngoài mạch.</tspan>
+</text>
+<line x1="70" y1="214" x2="70" y2="1063" stroke="#aaa" stroke-dasharray="5,5"/>
+<line x1="350" y1="214" x2="350" y2="1063" stroke="#aaa" stroke-dasharray="5,5"/>
+<line x1="660" y1="214" x2="660" y2="1063" stroke="#aaa" stroke-dasharray="5,5"/>
+<line x1="1010" y1="214" x2="1010" y2="1063" stroke="#aaa" stroke-dasharray="5,5"/>
+<text x="835.0" y="244" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="835.0" dy="0">Yêu cầu chứng minh cho hồ sơ</tspan>
+</text>
+<line x1="660" y1="252" x2="1010" y2="252" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="835.0" y="288" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="835.0" dy="0">Trả mã yêu cầu gắn hồ sơ</tspan>
+</text>
+<line x1="1010" y1="296" x2="660" y2="296" stroke="#444" stroke-width="1.5" stroke-dasharray="6,5" marker-end="url(#arrow)"/>
+<text x="210.0" y="332" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="210.0" dy="0">Mở hồ sơ và ví;</tspan>
+<tspan x="210.0" dy="23.520000000000003">xem yêu cầu</tspan>
+</text>
+<line x1="70" y1="363" x2="350" y2="363" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="680.0" y="399" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="680.0" dy="0">Nhận yêu cầu; ràng buộc phiên Holder</tspan>
+</text>
+<line x1="350" y1="407" x2="1010" y2="407" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="680.0" y="443" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="680.0" dy="0">Trả R, q và thời hạn</tspan>
+</text>
+<line x1="1010" y1="451" x2="350" y2="451" stroke="#444" stroke-width="1.5" stroke-dasharray="6,5" marker-end="url(#arrow)"/>
+<rect x="18" y="466" width="1064" height="31" stroke="#555" fill="#f5f5f5"/>
+<text x="28" y="488" text-anchor="start" fill="#111" font-family="Times New Roman" font-size="21" font-weight="bold">
+<tspan x="28" dy="0">alt [Chủ thể từ chối]</tspan>
+</text>
+<text x="210.0" y="529" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="210.0" dy="0">Từ chối chia sẻ</tspan>
+</text>
+<line x1="70" y1="537" x2="350" y2="537" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="680.0" y="573" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="680.0" dy="0">Hủy yêu cầu chứng minh</tspan>
+</text>
+<line x1="350" y1="581" x2="1010" y2="581" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="680.0" y="617" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="680.0" dy="0">Xác nhận đã hủy</tspan>
+</text>
+<line x1="1010" y1="625" x2="350" y2="625" stroke="#444" stroke-width="1.5" stroke-dasharray="6,5" marker-end="url(#arrow)"/>
+<rect x="18" y="640" width="1064" height="31" stroke="#555" fill="#f5f5f5"/>
+<text x="28" y="662" text-anchor="start" fill="#111" font-family="Times New Roman" font-size="21" font-weight="bold">
+<tspan x="28" dy="0">[Chủ thể đồng ý]</tspan>
+</text>
+<text x="210.0" y="703" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="210.0" dy="0">Đồng ý chứng minh</tspan>
+</text>
+<line x1="70" y1="711" x2="350" y2="711" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="365" y="746" text-anchor="start" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="365" dy="0">Kiểm tra xác nhận;</tspan>
+<tspan x="365" dy="23.520000000000003">tính witness và tạo proof tại ví</tspan>
+</text>
+<line x1="350" y1="778" x2="318" y2="778" stroke="#444" stroke-width="1.5"/>
+<line x1="318" y1="778" x2="318" y2="790" stroke="#444" stroke-width="1.5"/>
+<line x1="318" y1="790" x2="350" y2="790" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="805" width="1064" height="31" stroke="#555" fill="#f5f5f5"/>
+<text x="28" y="827" text-anchor="start" fill="#111" font-family="Times New Roman" font-size="21" font-weight="bold">
+<tspan x="28" dy="0">alt [Không có xác nhận phù hợp hoặc không tạo được proof]</tspan>
+</text>
+<text x="210.0" y="868" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="210.0" dy="0">Hiển thị lý do; không gửi gói xuất trình</tspan>
+</text>
+<line x1="350" y1="876" x2="70" y2="876" stroke="#444" stroke-width="1.5" stroke-dasharray="6,5" marker-end="url(#arrow)"/>
+<rect x="18" y="891" width="1064" height="31" stroke="#555" fill="#f5f5f5"/>
+<text x="28" y="913" text-anchor="start" fill="#111" font-family="Times New Roman" font-size="21" font-weight="bold">
+<tspan x="28" dy="0">[Tạo được proof]</tspan>
+</text>
+<text x="365" y="953" text-anchor="start" fill="#111" font-family="Times New Roman" font-size="21" font-weight="normal">
+<tspan x="365" dy="0">Chuẩn bị gói xuất trình công khai;</tspan>
+<tspan x="365" dy="23.520000000000003">chuyển sang bước xác minh ở phần (b)</tspan>
+</text>
+<line x1="350" y1="985" x2="318" y2="985" stroke="#444" stroke-width="1.5"/>
+<line x1="318" y1="985" x2="318" y2="997" stroke="#444" stroke-width="1.5"/>
+<line x1="318" y1="997" x2="350" y2="997" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="18" y="805" width="1064" height="213" fill="none" stroke="#555"/>
+<rect x="18" y="466" width="1064" height="564" fill="none" stroke="#555"/>
+<text x="550" y="1098" text-anchor="middle" fill="#111" font-family="Times New Roman" font-size="20" font-weight="normal">
+<tspan x="550" dy="0">Nét liền: lời gọi; nét đứt: phản hồi. Phát hành xác nhận được trình bày riêng.</tspan>
+</text>
+</svg>

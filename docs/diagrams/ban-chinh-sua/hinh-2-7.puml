@@ -1,0 +1,69 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Verdana
+skinparam sequence {
+    ParticipantBackgroundColor #EEEEEE
+    LifeLineBackgroundColor White
+    LifeLineBorderColor #777777
+    ArrowColor #444444
+}
+title Biểu đồ tuần tự chứng minh điều kiện vận hành
+actor "Đại diện\nABC Shop" as ABC
+participant "ABC Business\n(ví và Worker)" as Vi
+participant "Business Partner\n(Verifier)" as DT
+participant "Backend\n(các module)" as BE
+
+note over ABC, BE
+Tiền điều kiện: Hồ sơ đã được gửi; ví ABC Business có hai xác nhận cùng chủ thể, cùng kỳ.
+Trước đó, Backend đã đối chiếu tập mã đơn của từng nguồn với danh sách bàn giao đã chốt.
+end note
+
+DT -> BE : Yêu cầu chứng minh điều kiện vận hành cho hồ sơ
+BE --> DT : Xác nhận đã tạo yêu cầu cho hồ sơ
+ABC -> Vi : Mở hồ sơ; xem yêu cầu và dữ liệu chia sẻ
+Vi -> BE : Nhận yêu cầu và ràng buộc phiên Holder
+BE --> Vi : Trả ngữ cảnh chứng minh và thời hạn
+
+alt Đại diện doanh nghiệp từ chối
+    ABC -> Vi : Từ chối chứng minh
+    Vi -> BE : Hủy yêu cầu
+    BE --> Vi : Xác nhận hủy
+else Đại diện doanh nghiệp đồng ý
+    ABC -> Vi : Đồng ý chứng minh
+    Vi -> Vi ++ : Kiểm tra hai xác nhận và điều kiện chính sách
+    deactivate Vi
+    alt Thiếu xác nhận hợp lệ hoặc không đạt điều kiện
+        Vi --> ABC : Thông báo không thể tạo bằng chứng
+    else Hai xác nhận hợp lệ và đạt điều kiện
+        Vi -> Vi ++ : Tính witness; tạo bằng chứng Groth16 cục bộ
+        deactivate Vi
+        Vi -> BE : Gửi bằng chứng, dữ liệu xác nhận công khai và ngữ cảnh
+        BE -> BE ++ : Kiểm tra hai chữ ký và trạng thái.\nĐối chiếu ngữ cảnh và thông tin\nđối soát giữa hai xác nhận.
+        deactivate BE
+        BE -> BE ++ : Đối chiếu đầu vào công khai; xác minh Groth16
+        deactivate BE
+        alt Một trong các kiểm tra không hợp lệ
+            BE --> Vi : Trả kết quả xác minh không thành công
+            Vi --> ABC : Hiển thị lý do phù hợp
+        else Tất cả kiểm tra hợp lệ
+            BE -> BE ++ : Ghi biên nhận, tiêu thụ yêu cầu\nvà cập nhật hồ sơ đã xác minh
+            deactivate BE
+            BE --> Vi : Thông báo xác minh thành công
+            DT -> BE : Xem kết quả xác minh
+            BE --> DT : Trả kết quả các điều kiện đã chứng minh
+            DT -> BE : Gửi quyết định hợp tác và lý do
+            BE -> BE ++ : Kiểm tra quyền, hồ sơ và hiệu lực chứng cứ hiện tại
+            deactivate BE
+            alt Hồ sơ và chứng cứ cho phép ghi quyết định
+                BE -> BE ++ : Lưu quyết định nghiệp vụ
+                deactivate BE
+                BE --> DT : Xác nhận đã ghi quyết định
+            else Hồ sơ hoặc chứng cứ không còn phù hợp
+                BE --> DT : Yêu cầu cập nhật hoặc xác minh lại
+            end
+        end
+    end
+end
+@enduml

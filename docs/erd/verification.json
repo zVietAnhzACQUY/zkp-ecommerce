@@ -1,0 +1,89 @@
+{
+  "database": "zkp_ecommerce_new",
+  "revision": "0005",
+  "checked_on": "2026-11-12",
+  "read_only": true,
+  "entities": 14,
+  "displayed_columns_checked": 64,
+  "physical_relations": [
+    {
+      "id": "F1",
+      "fk": "commerce.orders.user_id",
+      "references": "identity.users.id",
+      "nullable": false,
+      "unique_single_column": false
+    },
+    {
+      "id": "F2",
+      "fk": "commerce.order_lines.order_id",
+      "references": "commerce.orders.id",
+      "nullable": false,
+      "unique_single_column": false
+    },
+    {
+      "id": "F3",
+      "fk": "commerce.payments.order_id",
+      "references": "commerce.orders.id",
+      "nullable": false,
+      "unique_single_column": false
+    },
+    {
+      "id": "F4",
+      "fk": "commerce.refunds.order_id",
+      "references": "commerce.orders.id",
+      "nullable": false,
+      "unique_single_column": false
+    },
+    {
+      "id": "F5",
+      "fk": "source.issuances.holder_id",
+      "references": "identity.users.id",
+      "nullable": false,
+      "unique_single_column": false
+    },
+    {
+      "id": "F6",
+      "fk": "verifier.requests.operation_id",
+      "references": "verifier.operations.id",
+      "nullable": false,
+      "unique_single_column": true
+    },
+    {
+      "id": "F7",
+      "fk": "verifier.results.request_id",
+      "references": "verifier.requests.id",
+      "nullable": false,
+      "unique_single_column": false
+    },
+    {
+      "id": "F8",
+      "fk": "verifier.checkout_quotes.operation_id",
+      "references": "verifier.operations.id",
+      "nullable": true,
+      "unique_single_column": true
+    },
+    {
+      "id": "F9",
+      "fk": "verifier.checkout_quotes.request_id",
+      "references": "verifier.requests.id",
+      "nullable": true,
+      "unique_single_column": true
+    },
+    {
+      "id": "F10",
+      "fk": "verifier.business_cases.request_id",
+      "references": "verifier.requests.id",
+      "nullable": true,
+      "unique_single_column": false
+    },
+    {
+      "id": "F11",
+      "fk": "verifier.business_cases.result_id",
+      "references": "verifier.results.id",
+      "nullable": true,
+      "unique_single_column": false
+    }
+  ],
+  "logic_relations_checked": 6,
+  "status": "PASS"
+}
